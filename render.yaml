@@ -1,0 +1,38 @@
+# Render Blueprint: runs q.py as a Docker web service on the free plan.
+# q.py answers Render's health check on $PORT, and the Telegram wake relay (wake/) starts it after it sleeps.
+# Free plans have no persistent disk: settings, bindings, saved AI keys and usage counters reset on each
+# restart. Keys in the environment below (GEMINI_KEY_*, GROQ_API_KEY, ...) survive restarts.
+services:
+  - type: web
+    name: telegram-userbot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    plan: free
+    envVars:
+      - key: SERPER_API_KEY # optional, for .search
+        sync: false
+      - key: API_ID          # from my.telegram.org
+        sync: false
+      - key: API_HASH        # from my.telegram.org
+        sync: false
+      - key: TG_SESSION      # from gen_session.py
+        sync: false
+      - key: GEMINI_KEY_1    # first Gemini key (more: GEMINI_KEY_2, GEMINI_KEY_3, ...)
+        sync: false
+      - key: FAL_KEY         # optional, fal.ai key for .vid (paid per video)
+        sync: false
+      - key: GOOGLE_TTS_API_KEY # optional, natural Google voice for .tts
+        sync: false
+      - key: GROQ_API_KEY    # optional, set here so it survives restarts (.addkey does not)
+        sync: false
+      - key: GROQ_API_KEY_2  # optional, more Groq keys: GROQ_API_KEY_3, ...
+        sync: false
+      - key: OPENROUTER_API_KEY # optional, set here so it survives restarts (.addkey does not)
+        sync: false
+      - key: START_DELAY     # optional, seconds to wait before connecting (see README)
+        sync: false
+      - key: MONGODB_URL     # optional, persists settings, keys and usage across restarts
+        sync: false
+      - key: MONGODB_DB      # optional, MongoDB database name (defaults to userbot)
+        sync: false

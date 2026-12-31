@@ -1,0 +1,30 @@
+# Secrets and per-deployment state
+.env
+*.session
+*.session-journal
+config.json
+gemini_usage.json
+
+# Local data and downloads
+fonts/
+emoji/
+*.part
+*.tmp
+
+# Python and tooling
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.zip
+config.json.bak
+config.json.tmp
+.pytest_cache/
+.ruff_cache/
+.wrangler/
+node_modules/
+.coverage
